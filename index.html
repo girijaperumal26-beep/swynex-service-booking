@@ -1,133 +1,147 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Service Booking</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<div class="container">
-<h2>Service Booking</h2>
-<h3>Available Services</h3>
-<div id="serviceList" class="service-list"></div>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Booking Form</title>
 
-<input type="text" placeholder="Your Name">
-
-<input type="tel" placeholder="Phone Number">
-
-<select id="service">
-    <option value="">Select a Service</option>
-    <option value="SERVICE-0001">Sample A</option>
-    <option value="SERVICE-0002">Sample B</option>
-    <option value="SERVICE-0003">Sample C</option>
-</select>
-
-<input type="date">
-
-<button onclick="bookService()">Book Now</button>
-</div>
-<script>
-function bookService() {
-    let name = document.querySelector(
-        'input[type="text"]'
-    ).value;
-
-    let phone = document.querySelector(
-        'input[type="tel"]'
-    ).value;
-
-    let service = document.querySelector(
-        'select'
-    ).value;
-
-    let date = document.querySelector(
-        'input[type="date"]'
-    ).value;
-
-    if (!name || !phone || service === "Select Service" || !date) {
-        alert("Please fill all details");
-        return;
-    }
-
-    alert("Booking submitted successfully!");
-}
-</script>
-<script>
-function bookService() {
-    let service = document.getElementById("service").value;
-    let name = document.querySelector('input[type="text"]').value;
-
-    if (service === "") {
-        alert("Please select a service!");
-    } else if (name.trim() === "") {
-        alert("Please enter your name!");
-    } else {
-        alert("Booking submitted successfully!");
-    }
-}
-</script>
-
-<script>
-fetch("services.csv")
-.then(response => response.text())
-.then(data => {
-    const rows = data.trim() ? data.trim().split("\n").slice(1) : [];
-    const list = document.getElementById("serviceList");
-
-    list.innerHTML = "";
-
-    if (rows.length === 0) {
-        list.textContent = "No services available";
-        return;
-    }
-
-    rows.forEach(row => {
-        const columns = row.split(",");
-        const item = document.createElement("p");
-
-        item.textContent = columns[1] +
-            " | " + columns[2] + " mins" +
-            " | ₹" + columns[3] +
-            " | " + columns[4];
-
-        list.appendChild(item);
-    });
-});
-    const rows = data.trim().split("\n").slice(1);
-    const list = document.getElementById("serviceList");
-
-    rows.forEach(row => {
-        const columns = row.split(",");
-        if (Number(columns[2]) <= 0) return;
-        const item = document.createElement("p");
-
-        item.textContent = columns[1] +
-            " | " + columns[2] + " mins" +
-            " | ₹" + columns[3] +
-            " | " + columns[4];
-
-        list.appendChild(item);
-    });
-</script>
-<script>
-fetch("services.csv")
-.then(response => response.text())
-.then(data => {
-    let rows = data.split("\n");
-    let output = "";
-
-    rows.slice(1).forEach(row => {
-        let columns = row.split(",");
-        if (columns.length >= 5) {
-            if (Number(columns[2]) > 0) {
-    output += `<p>${columns[0]} | ${columns[1]} | ${columns[2]} mins | ₹${columns[3]} | ${columns[4]}</p>`;
-}
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 30px;
         }
-    });
 
-    document.getElementById("serviceList").innerHTML = output;
+        .container {
+            max-width: 400px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #2878d0;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Service Booking Form</h2>
+
+    <form id="bookingForm">
+
+        <label>Service ID</label>
+        <select id="service_id" required>
+            <option value="">Select a Service</option>
+            <option value="SERVICE-0001">Sample A</option>
+            <option value="SERVICE-0002">Sample B</option>
+            <option value="SERVICE-0003">Sample C</option>
+        </select>
+
+        <label>Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+
+        <label>Duration (Minutes)</label>
+        <input type="number" id="duration_min" placeholder="Enter duration" min="1" required>
+
+        <label>Price</label>
+        <input type="number" id="price" placeholder="Enter price" min="0" step="any" required>
+
+        <label>Available Slot</label>
+        <input type="time" id="available_slot" required>
+
+        <button type="submit">Book Now</button>
+
+        <p id="message" role="alert"></p>
+
+    </form>
+
+</div>
+
+<script>
+const form = document.getElementById("bookingForm");
+const message = document.getElementById("message");
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const service = document.getElementById("service_id");
+    const name = document.getElementById("name");
+    const duration = document.getElementById("duration_min");
+    const price = document.getElementById("price");
+    const slot = document.getElementById("available_slot");
+
+    message.style.color = "red";
+
+    if (!service.value) {
+        message.textContent = "Please select a service.";
+        service.focus();
+        return;
+    }
+
+    if (!name.value.trim()) {
+        message.textContent = "Please enter your name.";
+        name.focus();
+        return;
+    }
+
+    if (!duration.value || Number(duration.value) <= 0) {
+        message.textContent = "Please enter a valid duration.";
+        duration.focus();
+        return;
+    }
+
+    if (!price.value || Number(price.value) < 0) {
+        message.textContent = "Please enter a valid price.";
+        price.focus();
+        return;
+    }
+
+    if (!slot.value) {
+        message.textContent = "Please select an available slot.";
+        slot.focus();
+        return;
+    }
+
+    message.style.color = "green";
+    message.textContent = "Booking submitted successfully!";
+
+    form.reset();
 });
 </script>
+
 </body>
 </html>

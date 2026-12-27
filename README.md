@@ -1,37 +1,44 @@
-# Service Booking Website
+# Task 2 – Implement Booking Form
 
 ## Project Description
-A responsive service booking website built using HTML, CSS and JavaScript.
+This project implements a service booking form with input validation and actionable error messages.
+
+## Input Fields
+1. service_id
+2. name
+3. duration_min
+4. price
+5. available_slot
 
 ## Features
-- Service booking form
-- Available services display
-- CSV data loading
-- Empty data message
-- Invalid duration filtering
-- Responsive design
+- Service selection
+- Name validation
+- Duration validation
+- Price validation
+- Available slot validation
+- Successful booking message
+
+## Validation Testing
+- Empty service selection – PASS
+- Empty name – PASS
+- Invalid duration (0) – PASS
+- Empty duration – PASS
+- Empty price – PASS
+- Empty available slot – PASS
+- Valid booking – PASS
 
 ## Tools Used
-- Visual Studio Code
 - HTML
 - CSS
 - JavaScript
-- CSV
-
-## Testing
-- T01: Normal input – PASS
-- T02: Empty input – PASS
-- T03: Invalid duration – PASS
+- Visual Studio Code
 
 ## Assumptions
-- Practice data is synthetic.
-- Service duration must be greater than zero.
-- Booking confirmation is a demo alert.
+The project uses fictional practice data.
+No real customer information is used.
 
 ## Limitations
-- No real database.
-- No actual booking storage.
-- No payment integration.
+This is a frontend practice project. Booking information is not stored in a database.
 
-## How to Run
-Open index.html using Live Server.
+## Result
+The booking form works successfully and displays validation messages for invalid inputs.
