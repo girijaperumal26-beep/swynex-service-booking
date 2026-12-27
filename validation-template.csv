@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,24 services displayed,24 services displayed,PASS,Website shows 24 services
+T02,Empty input,No services available,Blank list displayed,PASS,Website showed blank list when CSV was empty
+T03,Invalid duration,Invalid duration service should not be displayed,Invalid Test was hidden after validation was added,PASS,Browser retest - Invalid Test not displayed

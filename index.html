@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service Booking</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<h2>Service Booking</h2>
+<h3>Available Services</h3>
+<div id="serviceList" class="service-list"></div>
+
+<input type="text" placeholder="Your Name">
+
+<input type="tel" placeholder="Phone Number">
+
+<select id="service">
+    <option value="">Select a Service</option>
+    <option value="SERVICE-0001">Sample A</option>
+    <option value="SERVICE-0002">Sample B</option>
+    <option value="SERVICE-0003">Sample C</option>
+</select>
+
+<input type="date">
+
+<button onclick="bookService()">Book Now</button>
+</div>
+<script>
+function bookService() {
+    let name = document.querySelector(
+        'input[type="text"]'
+    ).value;
+
+    let phone = document.querySelector(
+        'input[type="tel"]'
+    ).value;
+
+    let service = document.querySelector(
+        'select'
+    ).value;
+
+    let date = document.querySelector(
+        'input[type="date"]'
+    ).value;
+
+    if (!name || !phone || service === "Select Service" || !date) {
+        alert("Please fill all details");
+        return;
+    }
+
+    alert("Booking submitted successfully!");
+}
+</script>
+<script>
+function bookService() {
+    let service = document.getElementById("service").value;
+    let name = document.querySelector('input[type="text"]').value;
+
+    if (service === "") {
+        alert("Please select a service!");
+    } else if (name.trim() === "") {
+        alert("Please enter your name!");
+    } else {
+        alert("Booking submitted successfully!");
+    }
+}
+</script>
+
+<script>
+fetch("services.csv")
+.then(response => response.text())
+.then(data => {
+    const rows = data.trim() ? data.trim().split("\n").slice(1) : [];
+    const list = document.getElementById("serviceList");
+
+    list.innerHTML = "";
+
+    if (rows.length === 0) {
+        list.textContent = "No services available";
+        return;
+    }
+
+    rows.forEach(row => {
+        const columns = row.split(",");
+        const item = document.createElement("p");
+
+        item.textContent = columns[1] +
+            " | " + columns[2] + " mins" +
+            " | ₹" + columns[3] +
+            " | " + columns[4];
+
+        list.appendChild(item);
+    });
+});
+    const rows = data.trim().split("\n").slice(1);
+    const list = document.getElementById("serviceList");
+
+    rows.forEach(row => {
+        const columns = row.split(",");
+        if (Number(columns[2]) <= 0) return;
+        const item = document.createElement("p");
+
+        item.textContent = columns[1] +
+            " | " + columns[2] + " mins" +
+            " | ₹" + columns[3] +
+            " | " + columns[4];
+
+        list.appendChild(item);
+    });
+</script>
+<script>
+fetch("services.csv")
+.then(response => response.text())
+.then(data => {
+    let rows = data.split("\n");
+    let output = "";
+
+    rows.slice(1).forEach(row => {
+        let columns = row.split(",");
+        if (columns.length >= 5) {
+            if (Number(columns[2]) > 0) {
+    output += `<p>${columns[0]} | ${columns[1]} | ${columns[2]} mins | ₹${columns[3]} | ${columns[4]}</p>`;
+}
+        }
+    });
+
+    document.getElementById("serviceList").innerHTML = output;
+});
+</script>
+</body>
+</html>
