@@ -49,3 +49,22 @@ Fields:
 2. Install Live Server extension.
 3. Open index.html using Live Server.
 4. Test the booking form in the browser.
+## Task 4 – Test and Deploy
+
+### Testing Completed
+1. Mobile View Testing – PASS
+2. Keyboard Navigation Testing – PASS
+3. Failed Request Testing – PASS
+
+### Evidence
+- T01-mobile-test.png
+- T02-keyboard-test.png
+- T03-failed-request.png
+
+### Result
+The application was tested successfully.
+The failed request displayed an appropriate error message.
+The service list loaded successfully after restoring the request.
+
+### Limitations
+This project uses a local CSV file and mock booking functionality.

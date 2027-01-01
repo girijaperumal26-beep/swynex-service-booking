@@ -1,4 +1,6 @@
 test_id,test_case,expected,observed,pass_fail,evidence
 T01,Normal booking,Booking submitted successfully,Booking submitted successfully,PASS,T01-normal-booking.png
 T02,Missing service,Please select a service,Please select a service,PASS,T02-missing-service.png
-T03,Invalid duration,Duration must be at least 1,Duration must be at least 1,PASS,T03-invalid-duration.png
+T03,Invalid duration,Duration must be at least 1,Duration must be at least 1,PASS,T03-invalid-duration.pngT04,Mobile testing,Website works in mobile view,Website works in mobile view,PASS,T01-mobile-test.png
+T05,Keyboard testing,All form fields accessible using Tab,All form fields accessible using Tab,PASS,T02-keyboard-test.png
+T06,Failed request,Error message displayed,Unable to load services. Check CSV.,PASS,T03-failed-request.png
