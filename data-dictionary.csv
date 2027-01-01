@@ -1,0 +1,6 @@
+field_name,data_type,description
+service_id,String,Unique service identifier
+name,String,Name of the service
+duration_min,Integer,Duration of the service in minutes
+price,Number,Price of the service
+available_slot,String,Available booking slot

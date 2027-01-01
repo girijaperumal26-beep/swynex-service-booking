@@ -1,146 +1,142 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Service Booking Form</title>
-
+    <title>Service Booking</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            background: #f2f2f2;
-            padding: 30px;
+            font-family: Arial;
+            margin: 30px;
+            background: #f5f5f5;
         }
-
         .container {
-            max-width: 400px;
-            margin: auto;
             background: white;
-            padding: 25px;
+            padding: 20px;
             border-radius: 10px;
+            max-width: 500px;
         }
-
-        h2 {
-            text-align: center;
-        }
-
-        label {
+        input, select, button {
             display: block;
-            margin-top: 15px;
-        }
-
-        input, select {
             width: 100%;
             padding: 10px;
-            margin-top: 5px;
+            margin: 10px 0;
             box-sizing: border-box;
         }
-
         button {
-            width: 100%;
-            padding: 12px;
-            margin-top: 20px;
-            background: #2878d0;
+            background: #333;
             color: white;
             border: none;
             cursor: pointer;
         }
-
-        #message {
-            margin-top: 15px;
-            font-weight: bold;
-        }
+        #message { font-weight: bold; }
     </style>
 </head>
-
 <body>
 
 <div class="container">
+    <h1>Service Booking</h1>
+    <h3>Available Services</h3>
 
-    <h2>Service Booking Form</h2>
+    <p id="loading">Loading services...</p>
 
-    <form id="bookingForm">
+    <select id="service">
+        <option value="">Select a Service</option>
+    </select>
 
-        <label>Service ID</label>
-        <select id="service_id" required>
-            <option value="">Select a Service</option>
-            <option value="SERVICE-0001">Sample A</option>
-            <option value="SERVICE-0002">Sample B</option>
-            <option value="SERVICE-0003">Sample C</option>
-        </select>
+    <input type="text" id="name" placeholder="Enter your name">
+    <input type="number" id="duration" placeholder="Duration (minutes)" min="1">
 
-        <label>Name</label>
-        <input type="text" id="name" placeholder="Enter your name" required>
-
-        <label>Duration (Minutes)</label>
-        <input type="number" id="duration_min" placeholder="Enter duration" min="1" required>
-
-        <label>Price</label>
-        <input type="number" id="price" placeholder="Enter price" min="0" step="any" required>
-
-        <label>Available Slot</label>
-        <input type="time" id="available_slot" required>
-
-        <button type="submit">Book Now</button>
-
-        <p id="message" role="alert"></p>
-
-    </form>
-
+    <button onclick="bookService()">Book Now</button>
+    <p id="message"></p>
 </div>
 
 <script>
-const form = document.getElementById("bookingForm");
-const message = document.getElementById("message");
+let services = [];
 
-form.addEventListener("submit", function(event) {
+async function getServices() {
+    await new Promise(resolve => setTimeout(resolve, 1000));
 
-    event.preventDefault();
+    const response = await fetch("practice-data.csv");
+    const text = await response.text();
 
-    const service = document.getElementById("service_id");
-    const name = document.getElementById("name");
-    const duration = document.getElementById("duration_min");
-    const price = document.getElementById("price");
-    const slot = document.getElementById("available_slot");
+    const rows = text.split(/\r?\n/).filter(row => row.trim() !== "");
 
-    message.style.color = "red";
+    const headers = rows[0].split(/\t/).map(h => h.trim());
 
-    if (!service.value) {
-        message.textContent = "Please select a service.";
-        service.focus();
+    return rows.slice(1).map(row => {
+        const values = row.split(/\t/);
+
+        return Object.fromEntries(
+            headers.map((header, index) => [header, values[index]?.trim()])
+        );
+    });
+}
+
+function createBooking(booking) {
+    return new Promise(resolve => {
+        setTimeout(() => {
+            resolve({ success: true, booking });
+        }, 1000);
+    });
+}
+
+async function loadServices() {
+    const loading = document.getElementById("loading");
+    const select = document.getElementById("service");
+
+    try {
+        loading.textContent = "Loading services...";
+        services = await getServices();
+
+        services.forEach(item => {
+            const option = document.createElement("option");
+            option.value = item.service_id;
+            option.textContent = item.name + " - ₹" + item.price;
+            select.appendChild(option);
+        });
+
+        loading.textContent =
+            services.length + " services loaded successfully.";
+
+    } catch (error) {
+        loading.textContent = "Unable to load services. Check CSV file.";
+    }
+}
+
+async function bookService() {
+    const service = document.getElementById("service").value;
+    const name = document.getElementById("name").value.trim();
+    const duration = Number(document.getElementById("duration").value);
+    const message = document.getElementById("message");
+
+    if (!service) {
+        message.textContent = "Please select a service";
         return;
     }
 
-    if (!name.value.trim()) {
-        message.textContent = "Please enter your name.";
-        name.focus();
+    if (!name) {
+        message.textContent = "Please enter your name";
         return;
     }
 
-    if (!duration.value || Number(duration.value) <= 0) {
-        message.textContent = "Please enter a valid duration.";
-        duration.focus();
+    if (!Number.isInteger(duration) || duration < 1) {
+        message.textContent = "Duration must be at least 1";
         return;
     }
 
-    if (!price.value || Number(price.value) < 0) {
-        message.textContent = "Please enter a valid price.";
-        price.focus();
-        return;
-    }
+    message.textContent = "Booking in progress...";
 
-    if (!slot.value) {
-        message.textContent = "Please select an available slot.";
-        slot.focus();
-        return;
-    }
+    const result = await createBooking({
+        service_id: service,
+        name: name,
+        duration_min: duration
+    });
 
-    message.style.color = "green";
-    message.textContent = "Booking submitted successfully!";
+    message.textContent = result.success
+        ? "Booking submitted successfully!"
+        : "Booking failed.";
+}
 
-    form.reset();
-});
+loadServices();
 </script>
 
 </body>

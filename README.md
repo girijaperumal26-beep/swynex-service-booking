@@ -1,44 +1,51 @@
-# Task 2 – Implement Booking Form
+# Service Booking – Task 3
 
 ## Project Description
-This project implements a service booking form with input validation and actionable error messages.
-
-## Input Fields
-1. service_id
-2. name
-3. duration_min
-4. price
-5. available_slot
+This project is a service booking website integrated with mock API functions.
 
 ## Features
-- Service selection
-- Name validation
-- Duration validation
-- Price validation
-- Available slot validation
-- Successful booking message
+- Fetches service details from practice-data.csv.
+- Displays available services.
+- Allows users to select a service.
+- Accepts customer name and duration.
+- Validates user inputs.
+- Displays booking confirmation.
+- Shows loading states during mock API operations.
 
-## Validation Testing
-- Empty service selection – PASS
-- Empty name – PASS
-- Invalid duration (0) – PASS
-- Empty duration – PASS
-- Empty price – PASS
-- Empty available slot – PASS
-- Valid booking – PASS
+## Mock API Integration
+- Mock GET API: Fetches service details from the CSV file.
+- Mock POST API: Simulates booking submission.
+- Loading indicators are displayed during API operations.
+- A success message is displayed after booking.
 
-## Tools Used
-- HTML
-- CSS
-- JavaScript
-- Visual Studio Code
+## Input Data
+The project uses practice-data.csv containing 24 service records.
+
+Fields:
+- service_id
+- name
+- duration_min
+- price
+- available_slot
+
+## Validation Tests
+1. Normal booking – Booking submitted successfully.
+2. Missing service – Displays "Please select a service".
+3. Invalid duration – Displays "Duration must be at least 1".
 
 ## Assumptions
-The project uses fictional practice data.
-No real customer information is used.
+- Mock API functions are used for testing.
+- Practice data is synthetic.
+- No actual payment is processed.
+- No real backend is connected.
 
 ## Limitations
-This is a frontend practice project. Booking information is not stored in a database.
+- Data is loaded from a local CSV file.
+- Booking details are not stored in a database.
+- No real payment gateway is connected.
 
-## Result
-The booking form works successfully and displays validation messages for invalid inputs.
+## Setup
+1. Open the project folder in VS Code.
+2. Install Live Server extension.
+3. Open index.html using Live Server.
+4. Test the booking form in the browser.

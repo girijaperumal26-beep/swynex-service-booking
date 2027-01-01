@@ -1,9 +1,4 @@
 test_id,test_case,expected,observed,pass_fail,evidence
-T01,Normal input,24 services displayed,24 services displayed,PASS,Website shows 24 services
-T02,Empty input,No services available,Blank list displayed,PASS,Website showed blank list when CSV was empty
-T03,Invalid duration,Invalid duration service should not be displayed,Invalid Test was hidden after validation was added,PASS,Browser retest - Invalid Test not displayed
-T04,Empty service selection,Service selection required,Please select an item in the list,PASS,Browser test - Service validation
-T05,Empty name,Name is required,Please fill out this field,PASS,Browser test - Name validation
-T06,Invalid duration 0,Duration must be at least 1,Value must be greater than or equal to 1,PASS,Browser test - Duration validation
-T07,Empty price,Price is required,Please fill out this field,PASS,Browser test - Price validation
-T08,Valid booking,Booking submitted successfully,Booking submitted successfully,PASS,Browser test - Successful booking
+T01,Normal booking,Booking submitted successfully,Booking submitted successfully,PASS,T01-normal-booking.png
+T02,Missing service,Please select a service,Please select a service,PASS,T02-missing-service.png
+T03,Invalid duration,Duration must be at least 1,Duration must be at least 1,PASS,T03-invalid-duration.png
